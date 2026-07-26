@@ -3,14 +3,17 @@
 <!--
 **maneeshacooray20-netizen/maneeshacooray20-netizen** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
-Here are some ideas to get you started:
+Here are some ideas to get you started: -->
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- 🔭 I’m currently working on doing coding challenges on Codewars in Java, JavaScript, and Python. And also, I'm working on some courses of AI and some personal projects.
+  
+- 🌱 I’m currently learning Java, JS, and Python to build more projects to have more hands-on experience.
+  
+- 📫 How to reach me: maneeshacooray20@gmai.com
+  
+- 😄 Pronouns: she/her
+  
+- ⚡ Fun fact: I am a content creator on YouTube as a vlogger.
+
+- 🛡️ Codewars Badge: [![Codewars](https://www.codewars.com/users/maneeshacooray20-netizen/badges/large)](https://www.codewars.com/users/maneeshacooray20-netizen)
+
