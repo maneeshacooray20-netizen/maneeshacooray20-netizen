@@ -14,7 +14,8 @@ Here are some ideas to get you started: -->
 - 😄 Pronouns: she/her
   
 - ⚡ Fun fact: I am a content creator on YouTube as a vlogger.
-- [![YouTube](https://img.shields.io/badge/YouTube-red?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/@prasadivlogs)
+  
+- 📺 YouTube: [prasadivlogs♡](https://youtube.com/@prasadivlogs)
 
 - 🛡️ Codewars Badge:<br>
   [![Codewars](https://www.codewars.com/users/maneeshacooray20-netizen/badges/large)](https://www.codewars.com/users/maneeshacooray20-netizen)
