@@ -1,11 +1,13 @@
-## Hi there 👋 I am Maneesha. I am a Software Engineering undergraduate at SLIIT. Welcome to my GitHub profile.
+## Hi there 👋 I am Maneesha. Welcome to my GitHub profile.
 
 <!--
 **maneeshacooray20-netizen/maneeshacooray20-netizen** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
 Here are some ideas to get you started: -->
 
-- 🔭 I’m currently working on doing coding challenges on Codewars in Java, JavaScript, and Python. And also, I'm working on some courses of AI and some personal projects.
+- 🎓 I am Maneesha Cooray, and I am currently an undergraduate in Software Engineering at SLIIT. Feel free to look at all the project repositories in this profile.
+  
+- 🔭 I’m currently working on doing coding challenges on Codewars in Java, JavaScript, and Python. And also, I'm working on some courses in AI and some personal projects.
   
 - 🌱 I’m currently learning Java, JS, and Python to build more projects to have more hands-on experience.
   
