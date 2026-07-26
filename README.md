@@ -15,6 +15,6 @@ Here are some ideas to get you started: -->
   
 - ⚡ Fun fact: I am a content creator on YouTube as a vlogger.
 
-- 🛡️ Codewars Badge:
+- 🛡️ Codewars Badge:<br>
   [![Codewars](https://www.codewars.com/users/maneeshacooray20-netizen/badges/large)](https://www.codewars.com/users/maneeshacooray20-netizen)
 
