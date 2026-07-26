@@ -1,4 +1,4 @@
-## Hi there 👋
+## Hi there 👋 I am Maneesha. I am a Software Engineering undergraduate at SLIIT. Welcome to my GitHub profile.
 
 <!--
 **maneeshacooray20-netizen/maneeshacooray20-netizen** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
