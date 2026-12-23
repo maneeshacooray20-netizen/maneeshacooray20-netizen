@@ -26,6 +26,6 @@ Here are some ideas to get you started: -->
 
 ## 🐱 My GitHub Pet
 
-![My Pixel Cat](https://raw.githubusercontent.com/maneeshacooray20-netizen/maneeshacooray20-netizen/refs/heads/main/assets/pixel-cat.svg)
+![My Pixel Cat](maneeshacooray20-netizen/refs/heads/main/assets/pixel-cat.svg)
 
 🐾 Level 1 | ⭐️ XP: 0 | ❤️ Mood: Happy
