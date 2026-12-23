@@ -73,3 +73,64 @@ print("Contributions:", contributions)
 print("Level:", level)
 print("XP:", xp)
 print("Mood:", mood)
+
+# Update the GitHub profile readme
+readme_url = "https://api.github.com/repos/maneeshacooray20_netizen/maneeshacooray20_netizen/contents/README.md"
+
+readme_request = urllib.request.Request(
+    readme_url,
+    headers={
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "github-pet"
+    }
+)
+
+with urllib.request.urlopen(readme_request) as response:
+    readme_data = json.loads(response.read().decode("utf-8"))
+
+import base64
+
+readme_content = base64.b64decode(readme_data["content"]).decode("utf-8")
+
+start_marker = "<!-- GITHUB-PET-START -->"
+end_marker = "<!-- GITHUB-PET-END -->"
+
+pet_stats = (
+    f"🐾 Level {level} | ⭐ XP: {xp} | "
+    f"❤️ Mood: {mood} | 📅 {now.year} Contributions: {contributions}"
+)
+
+if start_marker not in readme_content or end_marker not in readme_content:
+    raise RuntimeError("GitHub Pet markers were not found in README.md.")
+
+before, remaining = readme_content.split(start_marker, 1)
+_, after = remaining.split(end_marker, 1)
+
+updated_readme = before + start_marker + "\n" + pet_stats + "\n" + end_marker + after
+
+update_payload = json.dumps({
+    "message": "Update GitHub Pet stats 🐱",
+    "content": base64.b64encode(updated_readme.encode("utf-8")).decode("utf-8"),
+    "sha": readme_data["sha"]
+}).encode("utf-8")
+
+update_request = urllib.request.Request(
+    readme_url,
+    data=update_payload,
+    headers={
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "User-Agent": "github-pet"
+    },
+    method="PUT"
+)
+
+with urllib.request.urlopen(update_request) as response:
+    print("README updated successfully! 🐱")
+
+
+
+
+
