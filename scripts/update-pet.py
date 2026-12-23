@@ -60,9 +60,9 @@ xp = contributions * 10
 level = (xp // 100) + 1
 
 #calculate the pet's mood
-if level >= 500:
+if xp >= 500:
   mood = "Excited"
-elif level >= 200:
+elif xp >= 200:
   mood = "Happy"
 else:
   mood = "Sleepy"
