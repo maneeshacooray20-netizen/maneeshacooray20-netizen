@@ -44,7 +44,7 @@ with urllib.request.urlopen(request) as response:
 if "errors" in result:
   raise RuntimeError("GitHub returned a GraphQL error. Check the token permissions.")
 
-total = result["data"]["vieweer"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+total = result["data"]["viewer"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
 
 print("🐱 GitHub Pet contribution check")
 print("Total Contributions:", total)
