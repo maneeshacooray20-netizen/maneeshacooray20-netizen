@@ -38,7 +38,7 @@ request = urllib.request.Request (
 
 )
 
-with.urllib.request.urlopen(request) as response:
+with urllib.request.urlopen(request) as response:
   result = json.loads(response.read().decode("utf-8"))
 
 if "errors" in result:
