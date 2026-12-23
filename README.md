@@ -26,10 +26,6 @@ Here are some ideas to get you started: -->
 
 ## 🐱 My GitHub Pet
 
-<p align="center">
-  <img src="./assets/pixel-cat.svg" width="160" alt="My pixel art cat">
-</p>
+![My Pixel Cat](./assets/pixel--catt.svg)
 
-<p alig="center">
-  🐾 Level 1 | ⭐️ XP: 0 | ❤️ Mood: Happy
-</p>
+🐾 Level 1 | ⭐️ XP: 0 | ❤️ Mood: Happy
