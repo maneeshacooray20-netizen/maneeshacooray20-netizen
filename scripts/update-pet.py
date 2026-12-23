@@ -3,7 +3,7 @@
 import os
 import json
 import urllib.request
-import urllib.error
+from datetime import datetime, timezone
 
 #Get the token securely from GitHub actions
 token = os.environ.get("GH_PAT")
