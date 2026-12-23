@@ -69,7 +69,7 @@ else:
 
 print("🐱 GitHub Pet")
 print("Year:", now.year)
-print("Contributions:", total)
+print("Contributions:", contributions)
 print("Level:", level)
 print("XP:", xp)
 print("Mood:", mood)
