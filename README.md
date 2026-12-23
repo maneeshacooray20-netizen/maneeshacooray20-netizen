@@ -22,3 +22,8 @@ Here are some ideas to get you started: -->
 - 🛡️ Codewars Badge:<br>
   [![Codewars](https://www.codewars.com/users/maneeshacooray20-netizen/badges/large)](https://www.codewars.com/users/maneeshacooray20-netizen)
 
+---
+
+## 🐱 My GitHub Pet
+
+*Loading my little coding companion...*
