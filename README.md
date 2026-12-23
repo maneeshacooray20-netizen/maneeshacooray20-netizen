@@ -29,5 +29,5 @@ Here are some ideas to get you started: -->
 ![My Pixel Cat](./assets/pixel-cat.png)
 
 <!-- GITHUB-PET-START -->
-🐾 Level 1 | ⭐ XP: 0 | ❤️ Mood: Sleepy
+🐾 Level 7 | ⭐ XP: 630 | ❤️ Mood: Excited | 📅 2026 Contributions: 63
 <!-- GITHUB-PET-END -->
