@@ -28,4 +28,6 @@ Here are some ideas to get you started: -->
 
 ![My Pixel Cat](./assets/pixel-cat.png)
 
-🐾 Level 1 | ⭐️ XP: 0 | ❤️ Mood: Happy
+<!-- GITHUB-PET-START -->
+🐾 Level 1 | ⭐ XP: 0 | ❤️ Mood: Sleepy
+<!-- GITHUB-PET-END -->
