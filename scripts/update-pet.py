@@ -27,7 +27,7 @@ payload = json.dumps({"query": query}).encode("utf-8")
 
 request = urllib.request.Request (
   "https://api.github.com/graphql" ,
-  data = payload
+  data = payload,
   headers = {
     "Authorization": f"Bearer {token}",
     "Content-Type": "application/json",
