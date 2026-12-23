@@ -75,7 +75,7 @@ print("XP:", xp)
 print("Mood:", mood)
 
 # Update the GitHub profile readme
-readme_url = "https://api.github.com/repos/maneeshacooray20_netizen/maneeshacooray20_netizen/contents/README.md"
+readme_url = "https://api.github.com/repos/maneeshacooray20-netizen/maneeshacooray20-netizen/contents/README.md"
 
 readme_request = urllib.request.Request(
     readme_url,
