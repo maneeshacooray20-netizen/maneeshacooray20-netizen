@@ -1,19 +1,50 @@
 # GitHub Pet 🐱
 
-xp = 0
+import os
+import json
+import urllib.request
+import urllib.error
 
-#Calculate the pet's level
-level = (xp // 100) + 1
+#Get the token securely from GitHub actions
+token = os.environ.get("GH_PAT")
 
-#Give the pet a mood
-if xp >= 500:
-  mood = "Excited"
-elif xp >= 200:
-  mood = "Happy"
-else:
-  mood = "Sleepy"
+if not token:
+  raise RuntimeError("GH_PAT secret was not found")
 
-print("🐱 My GitHub Pet")
-print("Level:", level)
-print("XP", xp)
-print("Mood:", mood)
+#Ask GitHub for your contribution calendar
+query = """
+query {
+  viewer {
+    contributionsCollection {
+      contributionCalendar {
+        totalContributions
+      }
+    }
+  }
+}
+"""
+payload = json.dumps({"query": query}).encode("utf-8")
+
+request = urllib.request.Request (
+  "https://api.github.com/graphql" ,
+  data = payload
+  headers = {
+    "Authorization": f"Bearer {token}",
+    "Content-Type": "application/json",
+    "User-Agent": "github-pet"
+  },
+
+  methods = "POST"
+
+)
+
+with.urllib.request.urlopen(request) as response:
+  result = json.loads(response.read().decode("utf-8"))
+
+if "errors" in result:
+  raise RuntimeError("GitHub returned a GraphQL error. Check the token permissions.")
+
+total = result["data"]["vieweer"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+
+print("🐱 GitHub Pet contribution check")
+print("Total Contributions:", total)
