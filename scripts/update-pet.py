@@ -34,7 +34,7 @@ request = urllib.request.Request (
     "User-Agent": "github-pet"
   },
 
-  methods = "POST"
+  method = "POST"
 
 )
 
