@@ -11,7 +11,7 @@ token = os.environ.get("GH_PAT")
 if not token:
   raise RuntimeError("GH_PAT secret was not found")
 
-now = datatime.now(timezone.utc)
+now = datetime.now(timezone.utc)
 year_start = datetime(now.year, 1, 1, tzinfo=timezone.utc)
 
 #Ask GitHub for your contribution calendar
