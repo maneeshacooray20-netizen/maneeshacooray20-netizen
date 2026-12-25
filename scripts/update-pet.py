@@ -99,6 +99,13 @@ readme_content = base64.b64decode(readme_data["content"]).decode("utf-8")
 start_marker = "<!-- GITHUB-PET-START -->"
 end_marker = "<!-- GITHUB-PET-END -->"
 
+if mood == "Sleepy":
+    cat_image = "assets/pixel-cat-sleepy.gif"
+elif mood == "Happy":
+    cat_image = "assets/pixel-cat-happy.gif"
+else:
+    cat_image = "assets/pixel-cat-excited.gif"
+
 pet_stats = (
     f"🐾 Level {level} | ⭐ XP: {xp} | "
     f"❤️ Mood: {mood} | 📅 {now.year} Contributions: {contributions}"
@@ -110,7 +117,17 @@ if start_marker not in readme_content or end_marker not in readme_content:
 before, remaining = readme_content.split(start_marker, 1)
 _, after = remaining.split(end_marker, 1)
 
-updated_readme = before + start_marker + "\n" + pet_stats + "\n" + end_marker + after
+updated_readme = (
+    before
+    + start_marker
+    + "\n"
+    + f"![My GitHub Pet]({cat_image})"
+    + "\n\n"
+    + pet_stats
+    + "\n"
+    + end_marker
+    + after
+)
 
 update_payload = json.dumps({
     "message": "Update GitHub Pet stats 🐱",
