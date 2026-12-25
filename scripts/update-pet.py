@@ -16,9 +16,9 @@ year_start = datetime(now.year, 1, 1, tzinfo=timezone.utc)
 
 #Ask GitHub for your contribution calendar
 query = """
-query {
+query($from: DateTime!, $to: DateTime!) {
   viewer {
-    contributionsCollection {
+    contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
         totalContributions
       }
@@ -32,7 +32,10 @@ variables = {
   "to": now.isoformat()
 }
 
-payload = json.dumps({"query": query}).encode("utf-8")
+payload = json.dumps({
+    "query": query,
+    "variables": variables
+}).encode("utf-8")
 
 request = urllib.request.Request (
   "https://api.github.com/graphql" ,
