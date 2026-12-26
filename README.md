@@ -25,18 +25,5 @@ Here are some ideas to get you started: -->
 ---
 
 <!-- GITHUB-PET-START -->
-<table>
-  <tr>
-    <td align="center">
-      <img src="assets/pixel-cat-excited.gif" width="200" alt="My GitHub Pet">
-    </td>
-    <td>
-      <h3>🐱 My GitHub Pet</h3>
-      🐾 <b>Level:</b> 9<br>
-      ⭐ <b>XP:</b> 860<br>
-      ❤️ <b>Mood:</b> Excited<br>
-      📅 <b>2026 Contributions:</b> 86
-    </td>
-  </tr>
-</table>
+![My GitHub Pet](assets/pet-card.svg)
 <!-- GITHUB-PET-END -->
