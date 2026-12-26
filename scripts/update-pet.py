@@ -188,7 +188,8 @@ def get_file(path):
         raise
 
 
-save_file("assets/pet-card.svg", card, get_file("assets/pet-card.svg"))
+card_path = f"assets/pet-card-{int(now.timestamp())}.svg"
+save_file(card_path, card)
 
 readme = get_file("README.md")
 content = base64.b64decode(readme["content"]).decode("utf-8")
@@ -198,10 +199,13 @@ if start not in content or end not in content:
 
 before, rest = content.split(start, 1)
 _, after = rest.split(end, 1)
-version = int(now.timestamp())
-updated = f"{before}{start}\n![My GitHub Pet](assets/pet-card.svg?v={version})\n{end}{after}"
+updated = f"{before}{start}\n![My GitHub Pet]({card_path})\n{end}{after}"
+save_file("README.md", updated, readme)
 
-if updated != content:
-    save_file("README.md", updated, readme)
+# Delete old cards
+for item in get_file("assets"):
+    if item["name"].startswith("pet-card") and item["path"] != card_path:
+        call(base_url + item["path"],
+             {"message": "Remove old pet card", "sha": item["sha"]}, "DELETE")
 
 print(f"Pet updated! Level {level}, {mood}, streak {streak}")
