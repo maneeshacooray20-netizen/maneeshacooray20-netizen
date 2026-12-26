@@ -111,10 +111,10 @@ else:
     outfit = ""
 
 # TEST ONLY - delete afterwards
-mood = "Sleepy"      # "Sleepy", "Happy" or "Excited"
-outfit = "-santa"    # "", "-bow", "-crown" or "-santa"
-speech = "Feed me commits!"  # any text
-now = now.replace(month=12, hour=20)  # May lanterns + night sky
+mood = "Happy"      # "Sleepy", "Happy" or "Excited"
+outfit = "-crown"    # "", "-bow", "-crown" or "-santa"
+speech = "Purr... nice commits!"  # any text
+now = now.replace(month=5, hour=20)  # May lanterns + night sky
 
 # ---- Draw the card ----
 with open(f"assets/pixel-cat-{mood.lower()}{outfit}.gif", "rb") as f:
