@@ -26,5 +26,7 @@ Here are some ideas to get you started: -->
 
 ## 🐱 My GitHub Pet
 <!-- GITHUB-PET-START -->
-🐾 Level 7 | ⭐ XP: 690 | ❤️ Mood: Excited | 📅 2026 Contributions: 69
+![My GitHub Pet](assets/pixel-cat-excited.gif)
+
+🐾 Level 8 | ⭐ XP: 730 | ❤️ Mood: Excited | 📅 2026 Contributions: 73
 <!-- GITHUB-PET-END -->
