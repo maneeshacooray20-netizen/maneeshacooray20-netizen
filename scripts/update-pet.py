@@ -106,10 +106,20 @@ elif mood == "Happy":
 else:
     cat_image = "assets/pixel-cat-excited.gif"
 
-pet_stats = (
-    f"🐾 Level {level} | ⭐ XP: {xp} | "
-    f"❤️ Mood: {mood} | 📅 {now.year} Contributions: {contributions}"
-)
+pet_card = f"""<table>
+  <tr>
+    <td align="center">
+      <img src="{cat_image}" width="200" alt="My GitHub Pet">
+    </td>
+    <td>
+      <h3>🐱 My GitHub Pet</h3>
+      🐾 <b>Level:</b> {level}<br>
+      ⭐ <b>XP:</b> {xp}<br>
+      ❤️ <b>Mood:</b> {mood}<br>
+      📅 <b>{now.year} Contributions:</b> {contributions}
+    </td>
+  </tr>
+</table>"""
 
 if start_marker not in readme_content or end_marker not in readme_content:
     raise RuntimeError("GitHub Pet markers were not found in README.md.")
@@ -121,9 +131,7 @@ updated_readme = (
     before
     + start_marker
     + "\n"
-    + f'<img src="{cat_image}" width="240" alt="My GitHub Pet">'
-    + "\n\n"
-    + pet_stats
+    + pet_card
     + "\n"
     + end_marker
     + after
