@@ -3,7 +3,8 @@ name: Update GitHub Pet
 "on":
   workflow_dispatch: 
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "30 0 * * *"   # 6:00 AM Sri Lanka
+    - cron: "30 12 * * *"  # 6:00 PM Sri Lanka
 
 jobs:
   update-pet:
