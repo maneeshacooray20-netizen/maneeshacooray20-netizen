@@ -191,7 +191,8 @@ if start not in content or end not in content:
 
 before, rest = content.split(start, 1)
 _, after = rest.split(end, 1)
-updated = f"{before}{start}\n![My GitHub Pet](assets/pet-card.svg)\n{end}{after}"
+version = int(now.timestamp())
+updated = f"{before}{start}\n![My GitHub Pet](assets/pet-card.svg?v={version})\n{end}{after}"
 
 if updated != content:
     save_file("README.md", updated, readme)
