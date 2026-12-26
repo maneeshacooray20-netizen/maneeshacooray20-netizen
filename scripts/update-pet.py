@@ -106,20 +106,54 @@ elif mood == "Happy":
 else:
     cat_image = "assets/pixel-cat-excited.gif"
 
-pet_card = f"""<table>
-  <tr>
-    <td align="center">
-      <img src="{cat_image}" width="200" alt="My GitHub Pet">
-    </td>
-    <td>
-      <h3>🐱 My GitHub Pet</h3>
-      🐾 <b>Level:</b> {level}<br>
-      ⭐ <b>XP:</b> {xp}<br>
-      ❤️ <b>Mood:</b> {mood}<br>
-      📅 <b>{now.year} Contributions:</b> {contributions}
-    </td>
-  </tr>
-</table>"""
+# Build the pet card (the GIF is embedded inside the SVG)
+with open(cat_image, "rb") as f:
+    gif = base64.b64encode(f.read()).decode("ascii")
+
+progress = xp % 100  # XP towards the next level
+
+card = f"""<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240">
+  <rect x="2" y="2" width="496" height="236" rx="20" fill="#fff0f5" stroke="#ff9ebb" stroke-width="4"/>
+  <image href="data:image/gif;base64,{gif}" x="15" y="10" width="220" height="220"/>
+  <g font-family="Verdana, sans-serif" font-size="15" fill="#4a3b47">
+    <text x="255" y="48" font-size="20" font-weight="bold">🐱 My GitHub Pet</text>
+    <text x="255" y="85">🐾 Level: {level}</text>
+    <text x="255" y="112">⭐ XP: {xp}</text>
+    <text x="255" y="139">❤️ Mood: {mood}</text>
+    <text x="255" y="166">📅 {now.year} Contributions: {contributions}</text>
+    <rect x="255" y="182" width="210" height="12" rx="6" fill="#ffd6e3"/>
+    <rect x="255" y="182" width="{progress * 210 // 100}" height="12" rx="6" fill="#ff6f9c"/>
+    <text x="255" y="214" font-size="12">{progress}/100 XP to level {level + 1}</text>
+  </g>
+</svg>"""
+
+card_path = "assets/pet-card.svg"
+card_url = readme_url.replace("README.md", card_path)
+headers = {
+    "Authorization": f"Bearer {token}",
+    "Accept": "application/vnd.github+json",
+    "Content-Type": "application/json",
+    "User-Agent": "github-pet"
+}
+
+body = {
+    "message": "Update GitHub Pet card 🐱",
+    "content": base64.b64encode(card.encode("utf-8")).decode("ascii")
+}
+
+# GitHub needs the old file's sha to overwrite it
+try:
+    with urllib.request.urlopen(urllib.request.Request(card_url, headers=headers)) as response:
+        body["sha"] = json.loads(response.read())["sha"]
+except urllib.error.HTTPError as error:
+    if error.code != 404:
+        raise
+
+urllib.request.urlopen(urllib.request.Request(
+    card_url, data=json.dumps(body).encode("utf-8"), headers=headers, method="PUT"
+)).close()
+
+pet_card = f"![My GitHub Pet]({card_path})"
 
 if start_marker not in readme_content or end_marker not in readme_content:
     raise RuntimeError("GitHub Pet markers were not found in README.md.")
