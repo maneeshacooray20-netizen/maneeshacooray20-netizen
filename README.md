@@ -26,7 +26,7 @@ Here are some ideas to get you started: -->
 
 ## 🐱 My GitHub Pet
 <!-- GITHUB-PET-START -->
-<img src="assets/pixel-cat-excited.gif" width="240" alt="My GitHub Pet">
+<img src="assets/pixel-cat-sleepy.gif" width="240" alt="My GitHub Pet">
 
-🐾 Level 8 | ⭐ XP: 770 | ❤️ Mood: Excited | 📅 2026 Contributions: 77
+🐾 Level 8 | ⭐ XP: 30 | ❤️ Mood: Sleepy | 📅 2026 Contributions: 79
 <!-- GITHUB-PET-END -->
