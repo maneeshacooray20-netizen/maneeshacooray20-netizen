@@ -1,198 +1,199 @@
 # GitHub Pet 🐱
-
-import os
+import base64
 import json
+import os
+import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from html import escape
 
-#Get the token securely from GitHub actions
+# ---- Settings ----
+PET_NAME = "Mochi"
+REPO = "maneeshacooray20-netizen/maneeshacooray20-netizen"
+
 token = os.environ.get("GH_PAT")
-
 if not token:
-  raise RuntimeError("GH_PAT secret was not found")
+    raise RuntimeError("GH_PAT secret was not found")
 
-now = datetime.now(timezone.utc)
-year_start = datetime(now.year, 1, 1, tzinfo=timezone.utc)
+now = datetime.now(timezone(timedelta(hours=5, minutes=30)))  # Sri Lanka time
+today = now.date().isoformat()
+year_start = datetime(now.year, 1, 1, tzinfo=now.tzinfo)
 
-#Ask GitHub for your contribution calendar
+HEADERS = {
+    "Authorization": f"Bearer {token}",
+    "Accept": "application/vnd.github+json",
+    "Content-Type": "application/json",
+    "User-Agent": "github-pet",
+}
+
+
+def call(url, data=None, method="GET"):
+    body = json.dumps(data).encode("utf-8") if data else None
+    request = urllib.request.Request(url, data=body, headers=HEADERS, method=method)
+    with urllib.request.urlopen(request) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+# ---- GitHub data ----
 query = """
 query($from: DateTime!, $to: DateTime!) {
   viewer {
-    contributionsCollection(from: $from, to: $to) {
-      contributionCalendar {
-        totalContributions
-      }
+    year: contributionsCollection(from: $from, to: $to) {
+      contributionCalendar { totalContributions }
+    }
+    recent: contributionsCollection {
+      contributionCalendar { weeks { contributionDays { date contributionCount } } }
+    }
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+      nodes { primaryLanguage { name } }
     }
   }
 }
 """
-
-variables = {
-  "from": year_start.isoformat(),
-  "to": now.isoformat()
-}
-
-payload = json.dumps({
+result = call("https://api.github.com/graphql", {
     "query": query,
-    "variables": variables
-}).encode("utf-8")
-
-request = urllib.request.Request (
-  "https://api.github.com/graphql" ,
-  data = payload,
-  headers = {
-    "Authorization": f"Bearer {token}",
-    "Content-Type": "application/json",
-    "User-Agent": "github-pet"
-  },
-
-  method = "POST"
-
-)
-
-with urllib.request.urlopen(request) as response:
-  result = json.loads(response.read().decode("utf-8"))
+    "variables": {"from": year_start.isoformat(), "to": now.isoformat()},
+}, "POST")
 
 if "errors" in result:
-  raise RuntimeError("GitHub returned a GraphQL error. Check the token permissions.")
+    raise RuntimeError(f"GitHub returned a GraphQL error: {result['errors']}")
 
-contributions = result["data"]["viewer"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+viewer = result["data"]["viewer"]
+contributions = viewer["year"]["contributionCalendar"]["totalContributions"]
+days = [
+    day["contributionCount"]
+    for week in viewer["recent"]["contributionCalendar"]["weeks"]
+    for day in week["contributionDays"]
+    if day["date"] <= today
+]
 
-#Calculate the pet's XP and level
+# Streak: an empty "today" doesn't break it yet
+streak = 0
+for count in reversed(days if days and days[-1] else days[:-1]):
+    if not count:
+        break
+    streak += 1
+
+languages = Counter(
+    repo["primaryLanguage"]["name"]
+    for repo in viewer["repositories"]["nodes"] if repo["primaryLanguage"]
+)
+food = languages.most_common(1)[0][0] if languages else "Mystery snacks"
+
+# ---- Pet logic ----
 xp = contributions * 10
 level = (xp // 100) + 1
+week_total = sum(days[-7:])
 
-#calculate the pet's mood
-if xp >= 500:
-  mood = "Excited"
-elif xp >= 200:
-  mood = "Happy"
+if week_total >= 15:
+    mood = "Excited"
+elif week_total >= 3:
+    mood = "Happy"
 else:
-  mood = "Sleepy"
+    mood = "Sleepy"
 
-print("🐱 GitHub Pet")
-print("Year:", now.year)
-print("Contributions:", contributions)
-print("Level:", level)
-print("XP:", xp)
-print("Mood:", mood)
+messages = {
+    "Excited": ["We're on fire! 🔥", "Best human ever!", "Ship it! 🚀"],
+    "Happy": ["Purr... nice commits!", "One more commit?", "I like it here 💕"],
+    "Sleepy": ["Feed me commits!", "Zzz... wake me up", "Nap time..."],
+}
+speech = messages[mood][now.toordinal() % 3]
 
-# Update the GitHub profile readme
-readme_url = "https://api.github.com/repos/maneeshacooray20-netizen/maneeshacooray20-netizen/contents/README.md"
-
-readme_request = urllib.request.Request(
-    readme_url,
-    headers={
-        "Authorization": f"Bearer {token}",
-        "Accept": "application/vnd.github+json",
-        "User-Agent": "github-pet"
-    }
-)
-
-with urllib.request.urlopen(readme_request) as response:
-    readme_data = json.loads(response.read().decode("utf-8"))
-
-import base64
-
-readme_content = base64.b64decode(readme_data["content"]).decode("utf-8")
-
-start_marker = "<!-- GITHUB-PET-START -->"
-end_marker = "<!-- GITHUB-PET-END -->"
-
-if mood == "Sleepy":
-    cat_image = "assets/pixel-cat-sleepy.gif"
-elif mood == "Happy":
-    cat_image = "assets/pixel-cat-happy.gif"
+# Outfit: Santa hat in December, otherwise it evolves with level
+if now.month == 12:
+    outfit = "-santa"
+elif level >= 10:
+    outfit = "-crown"
+elif level >= 5:
+    outfit = "-bow"
 else:
-    cat_image = "assets/pixel-cat-excited.gif"
+    outfit = ""
 
-# Build the pet card (the GIF is embedded inside the SVG)
-with open(cat_image, "rb") as f:
+# ---- Draw the card ----
+with open(f"assets/pixel-cat-{mood.lower()}{outfit}.gif", "rb") as f:
     gif = base64.b64encode(f.read()).decode("ascii")
 
-progress = xp % 100  # XP towards the next level
+is_day = 6 <= now.hour < 18
+if is_day:
+    bg, border, ink = "#e8f6ff", "#ff9ebb", "#4a3b47"
+    sky = '<circle cx="42" cy="42" r="18" fill="#ffd34d"/>'
+else:
+    bg, border, ink = "#25224a", "#b9a6ff", "#f4f0ff"
+    sky = '<path d="M48 24a20 20 0 1 0 14 30a17 17 0 0 1-14-30z" fill="#ffe9a3"/>'
+    sky += "".join(
+        f'<circle cx="{x}" cy="{y}" r="2" fill="#fff"/>'
+        for x, y in [(90, 30), (200, 80), (30, 110), (225, 150), (130, 22)]
+    )
 
-card = f"""<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240">
-  <rect x="2" y="2" width="496" height="236" rx="20" fill="#fff0f5" stroke="#ff9ebb" stroke-width="4"/>
-  <image href="data:image/gif;base64,{gif}" x="15" y="10" width="220" height="220"/>
-  <g font-family="Verdana, sans-serif" font-size="15" fill="#4a3b47">
-    <text x="255" y="48" font-size="20" font-weight="bold">🐱 My GitHub Pet</text>
-    <text x="255" y="85">🐾 Level: {level}</text>
-    <text x="255" y="112">⭐ XP: {xp}</text>
-    <text x="255" y="139">❤️ Mood: {mood}</text>
-    <text x="255" y="166">📅 {now.year} Contributions: {contributions}</text>
-    <rect x="255" y="182" width="210" height="12" rx="6" fill="#ffd6e3"/>
-    <rect x="255" y="182" width="{progress * 210 // 100}" height="12" rx="6" fill="#ff6f9c"/>
-    <text x="255" y="214" font-size="12">{progress}/100 XP to level {level + 1}</text>
+# Vesak lanterns in May
+lanterns = ""
+if now.month == 5:
+    for x, color in [(380, "#ffb347"), (420, "#ff6f9c"), (460, "#6fc3ff")]:
+        lanterns += (
+            f'<line x1="{x}" y1="4" x2="{x}" y2="22" stroke="{ink}"/>'
+            f'<path d="M{x} 22l13 13-13 13-13-13z" fill="{color}"/>'
+            f'<path d="M{x-6} 45v14M{x} 48v16M{x+6} 45v14" stroke="{color}" stroke-width="2"/>'
+        )
+
+progress = xp % 100
+card = f"""<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300">
+  <rect x="2" y="2" width="516" height="296" rx="20" fill="{bg}" stroke="{border}" stroke-width="4"/>
+  {sky}{lanterns}
+  <rect x="20" y="62" width="220" height="32" rx="14" fill="#fff" stroke="{border}" stroke-width="2"/>
+  <path d="M118 93l12 12 12-12z" fill="#fff"/>
+  <text x="130" y="83" text-anchor="middle" font-family="Verdana, sans-serif" font-size="13" fill="#4a3b47">{escape(speech)}</text>
+  <image href="data:image/gif;base64,{gif}" x="20" y="88" width="220" height="200"/>
+  <g font-family="Verdana, sans-serif" font-size="14" fill="{ink}">
+    <text x="265" y="88" font-size="22" font-weight="bold">🐱 {escape(PET_NAME)}</text>
+    <text x="265" y="120">🐾 Level: {level}</text>
+    <text x="265" y="143">⭐ XP: {xp}</text>
+    <text x="265" y="166">❤️ Mood: {mood}</text>
+    <text x="265" y="189">🔥 Streak: {streak} {"day" if streak == 1 else "days"}</text>
+    <text x="265" y="212">📅 {now.year} Contributions: {contributions}</text>
+    <text x="265" y="235">🐟 Fav food: {escape(food)}</text>
+    <rect x="265" y="249" width="220" height="12" rx="6" fill="#ffd6e3"/>
+    <rect x="265" y="249" width="{progress * 220 // 100}" height="12" rx="6" fill="#ff6f9c"/>
+    <text x="265" y="280" font-size="12">{progress}/100 XP to level {level + 1}</text>
   </g>
 </svg>"""
 
-card_path = "assets/pet-card.svg"
-card_url = readme_url.replace("README.md", card_path)
-headers = {
-    "Authorization": f"Bearer {token}",
-    "Accept": "application/vnd.github+json",
-    "Content-Type": "application/json",
-    "User-Agent": "github-pet"
-}
+# ---- Upload the card and update the README ----
+base_url = f"https://api.github.com/repos/{REPO}/contents/"
 
-body = {
-    "message": "Update GitHub Pet card 🐱",
-    "content": base64.b64encode(card.encode("utf-8")).decode("ascii")
-}
 
-# GitHub needs the old file's sha to overwrite it
-try:
-    with urllib.request.urlopen(urllib.request.Request(card_url, headers=headers)) as response:
-        body["sha"] = json.loads(response.read())["sha"]
-except urllib.error.HTTPError as error:
-    if error.code != 404:
+def save_file(path, text, old=None):
+    body = {
+        "message": "Update GitHub Pet 🐱",
+        "content": base64.b64encode(text.encode("utf-8")).decode("ascii"),
+    }
+    if old:
+        body["sha"] = old["sha"]
+    call(base_url + path, body, "PUT")
+
+
+def get_file(path):
+    try:
+        return call(base_url + path)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
         raise
 
-urllib.request.urlopen(urllib.request.Request(
-    card_url, data=json.dumps(body).encode("utf-8"), headers=headers, method="PUT"
-)).close()
 
-pet_card = f"![My GitHub Pet]({card_path})"
+save_file("assets/pet-card.svg", card, get_file("assets/pet-card.svg"))
 
-if start_marker not in readme_content or end_marker not in readme_content:
+readme = get_file("README.md")
+content = base64.b64decode(readme["content"]).decode("utf-8")
+start, end = "<!-- GITHUB-PET-START -->", "<!-- GITHUB-PET-END -->"
+if start not in content or end not in content:
     raise RuntimeError("GitHub Pet markers were not found in README.md.")
 
-before, remaining = readme_content.split(start_marker, 1)
-_, after = remaining.split(end_marker, 1)
+before, rest = content.split(start, 1)
+_, after = rest.split(end, 1)
+updated = f"{before}{start}\n![My GitHub Pet](assets/pet-card.svg)\n{end}{after}"
 
-updated_readme = (
-    before
-    + start_marker
-    + "\n"
-    + pet_card
-    + "\n"
-    + end_marker
-    + after
-)
+if updated != content:
+    save_file("README.md", updated, readme)
 
-update_payload = json.dumps({
-    "message": "Update GitHub Pet stats 🐱",
-    "content": base64.b64encode(updated_readme.encode("utf-8")).decode("utf-8"),
-    "sha": readme_data["sha"]
-}).encode("utf-8")
-
-update_request = urllib.request.Request(
-    readme_url,
-    data=update_payload,
-    headers={
-        "Authorization": f"Bearer {token}",
-        "Accept": "application/vnd.github+json",
-        "Content-Type": "application/json",
-        "User-Agent": "github-pet"
-    },
-    method="PUT"
-)
-
-with urllib.request.urlopen(update_request) as response:
-    print("README updated successfully! 🐱")
-
-
-
-
-
+print(f"Pet updated! Level {level}, {mood}, streak {streak}")
