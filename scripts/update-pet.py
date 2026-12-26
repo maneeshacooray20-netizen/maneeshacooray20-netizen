@@ -110,12 +110,6 @@ elif level >= 5:
 else:
     outfit = ""
 
-# TEST ONLY - delete afterwards
-mood = "Excited"      # "Sleepy", "Happy" or "Excited"
-outfit = "-bow"    # "", "-bow", "-crown" or "-santa"
-speech = "Ship it!"  # any text
-now = now.replace(month=3, hour=17)  # May lanterns + night sky
-
 # ---- Draw the card ----
 with open(f"assets/pixel-cat-{mood.lower()}{outfit}.gif", "rb") as f:
     gif = base64.b64encode(f.read()).decode("ascii")
