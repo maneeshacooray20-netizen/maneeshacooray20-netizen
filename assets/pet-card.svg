@@ -8,13 +8,13 @@
   <g font-family="Verdana, sans-serif" font-size="14" fill="#4a3b47">
     <text x="265" y="88" font-size="22" font-weight="bold">🐱 Mochi</text>
     <text x="265" y="120">🐾 Level: 10</text>
-    <text x="265" y="143">⭐ XP: 940</text>
+    <text x="265" y="143">⭐ XP: 960</text>
     <text x="265" y="166">❤️ Mood: Excited</text>
     <text x="265" y="189">🔥 Streak: 4 days</text>
-    <text x="265" y="212">📅 2026 Contributions: 94</text>
+    <text x="265" y="212">📅 2026 Contributions: 96</text>
     <text x="265" y="235">🐟 Fav food: CSS</text>
     <rect x="265" y="249" width="220" height="12" rx="6" fill="#ffd6e3"/>
-    <rect x="265" y="249" width="88" height="12" rx="6" fill="#ff6f9c"/>
-    <text x="265" y="280" font-size="12">40/100 XP to level 11</text>
+    <rect x="265" y="249" width="132" height="12" rx="6" fill="#ff6f9c"/>
+    <text x="265" y="280" font-size="12">60/100 XP to level 11</text>
   </g>
 </svg>
