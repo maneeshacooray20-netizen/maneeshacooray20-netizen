@@ -24,7 +24,6 @@ Here are some ideas to get you started: -->
 
 ---
 
-## 🐱 My GitHub Pet
 <!-- GITHUB-PET-START -->
 <table>
   <tr>
