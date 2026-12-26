@@ -25,5 +25,5 @@ Here are some ideas to get you started: -->
 ---
 
 <!-- GITHUB-PET-START -->
-![My GitHub Pet](assets/pet-card-1779805972.svg)
+![My GitHub Pet](assets/pet-card-1774524928.svg)
 <!-- GITHUB-PET-END -->
