@@ -27,6 +27,11 @@ HEADERS = {
     "User-Agent": "github-pet",
 }
 
+BOT = {
+    "name": "github-actions[bot]",
+    "email": "41898282+github-actions[bot]@users.noreply.github.com",
+}
+
 
 def call(url, data=None, method="GET"):
     body = json.dumps(data).encode("utf-8") if data else None
@@ -167,6 +172,7 @@ def save_file(path, text, old=None):
         "message": "Update GitHub Pet 🐱",
         "content": base64.b64encode(text.encode("utf-8")).decode("ascii"),
     }
+    body["author"] = body["committer"] = BOT
     if old:
         body["sha"] = old["sha"]
     call(base_url + path, body, "PUT")
@@ -199,6 +205,7 @@ save_file("README.md", updated, readme)
 for item in get_file("assets"):
     if item["name"].startswith("pet-card") and item["path"] != card_path:
         call(base_url + item["path"],
-             {"message": "Remove old pet card", "sha": item["sha"]}, "DELETE")
+             {"message": "Remove old pet card", "sha": item["sha"],
+              "author": BOT, "committer": BOT}, "DELETE")
 
 print(f"Pet updated! Level {level}, {mood}, streak {streak}")
