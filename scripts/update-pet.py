@@ -62,6 +62,8 @@ contributions = result["data"]["viewer"]["contributionsCollection"]["contributio
 xp = contributions * 10
 level = (xp // 100) + 1
 
+xp = 30 #test purposes
+
 #calculate the pet's mood
 if xp >= 500:
   mood = "Excited"
