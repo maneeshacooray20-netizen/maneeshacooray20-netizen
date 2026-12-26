@@ -121,7 +121,7 @@ updated_readme = (
     before
     + start_marker
     + "\n"
-    + f"![My GitHub Pet]({cat_image})"
+    + f'<img src="{cat_image}" width="240" alt="My GitHub Pet">'
     + "\n\n"
     + pet_stats
     + "\n"
